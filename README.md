@@ -1,27 +1,37 @@
-# Agentic AI Customer Support System
+# 🤖 Agentic AI Customer Support System
 
-A beginner-friendly learning project demonstrating:
+A beginner-friendly **Agentic AI Customer Support System** built with Python, LangGraph, LangChain, FastAPI, OpenAI, and SQLite.
+
+This project demonstrates how AI agents can understand customer requests, call tools, retrieve information, and create support tickets.
+
+## 🚀 Key Features
+
 - Python modules and functions
 - Pydantic request validation
 - LLM tool calling
-- LangGraph agent/tool routing
+- LangGraph agent and tool routing
 - In-memory conversation checkpointing
-- FastAPI REST endpoints
+- FastAPI REST API endpoints
 - SQLite support-ticket storage
-- Optional Streamlit UI
+- Optional Streamlit user interface
 
-## Important demo limitations
+## ⚠️ Important Demo Limitations
 
-This project uses fictional local order records (`ORD101`–`ORD103`) and sample policy data. It is not connected to a real retailer. The LLM API requires an API key and may incur usage charges. Never put real customer data or secrets in this learning project.
+- Uses fictional local order records (`ORD101`–`ORD103`) and sample policy data.
+- Not connected to any real retailer or live order-management system.
+- Requires an OpenAI API key, and API usage may incur charges.
+- Never use real customer information or commit API keys and secrets to this learning project.
 
 ## 1. Requirements
 
 - Python 3.11 or newer
-- An OpenAI API key with access to the model configured in `.env`
+- OpenAI API key with access to the model configured in `.env`
 
-## 2. Setup
+## 2. Installation and Setup
 
 ### Windows PowerShell
+
+Run these commands one by one:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -39,19 +49,34 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` and add your API key. Do not commit `.env`.
+**Configure your API key:**
 
-## 3. Run the backend
+Open `.env` and add your OpenAI API key.
+
+```env
+OPENAI_API_KEY=your_openai_api_key_here
+MODEL_NAME=gpt-4o-mini
+```
+
+Keep `.env` private. Never upload it to GitHub.
+
+## 3. Run the Backend
+
+Start the FastAPI server:
 
 ```bash
 uvicorn main:api --reload
 ```
 
-Open http://127.0.0.1:8000/docs
+Open the interactive API documentation:
+
+[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ## 4. Test the API
 
-POST `/chat` with:
+Use the `POST /chat` endpoint.
+
+**Example 1: Order Tracking**
 
 ```json
 {
@@ -61,7 +86,7 @@ POST `/chat` with:
 }
 ```
 
-Try a policy question:
+**Example 2: Policy Search**
 
 ```json
 {
@@ -71,7 +96,7 @@ Try a policy question:
 }
 ```
 
-Try a ticket request:
+**Example 3: Create a Support Ticket**
 
 ```json
 {
@@ -81,38 +106,86 @@ Try a ticket request:
 }
 ```
 
-GET `/tickets` lists saved support tickets.
+Use `GET /tickets` to view saved support tickets.
 
-## 5. Run the optional UI
+## 5. Run the Optional Streamlit UI
 
-Keep the API server running in one terminal. In a second terminal:
+Keep the FastAPI server running in the first terminal.
+
+Open a second terminal, activate the virtual environment, and run:
 
 ```bash
 streamlit run app.py
 ```
 
-## 6. Understand the files
+## 6. Project Structure
 
-- `config.py`: reads environment configuration.
-- `schemas.py`: validates incoming API data.
-- `database.py`: creates and queries SQLite tickets.
-- `tools.py`: defines functions the LLM can call.
-- `agent.py`: defines the LangGraph agent and tool-routing workflow.
-- `main.py`: exposes REST API endpoints.
-- `app.py`: optional Streamlit frontend.
-- `data/policies.json`: sample company policy knowledge.
+```text
+customer-support-agent/
+│
+├── data/
+│   └── policies.json
+│
+├── .env.example
+├── .gitignore
+├── README.md
+├── agent.py
+├── app.py
+├── config.py
+├── database.py
+├── main.py
+├── requirements.txt
+├── schemas.py
+├── test_openai.py
+└── tools.py
+```
 
-## 7. Learning flow
+## 7. Understand the Main Files
 
-Customer request -> Pydantic validation -> FastAPI -> LangGraph agent ->
-LLM decides whether a tool is needed -> ToolNode executes the tool ->
-agent reads tool result -> final answer.
+| File | Description |
+|---|---|
+| `config.py` | Loads application configuration and environment variables. |
+| `schemas.py` | Validates incoming API requests using Pydantic. |
+| `database.py` | Creates and queries the SQLite support-ticket database. |
+| `tools.py` | Defines tools the AI agent can execute. |
+| `agent.py` | Implements the LangGraph agent and tool-routing workflow. |
+| `main.py` | Exposes the FastAPI REST API endpoints. |
+| `app.py` | Provides the optional Streamlit frontend. |
+| `data/policies.json` | Contains sample company policy information. |
 
-## 8. Production improvements to study next
+## 8. AI Agent Workflow
 
-- Replace sample order dictionary with an authenticated order-service API.
-- Add authentication, authorization, rate limiting and input/output safeguards.
-- Add persistent checkpoint storage instead of in-memory MemorySaver.
-- Add human approval before refunds or other consequential actions.
+```text
+Customer Request
+       ↓
+Pydantic Validation
+       ↓
+FastAPI Backend
+       ↓
+LangGraph Agent
+       ↓
+LLM Decides Whether a Tool Is Needed
+       ↓
+ToolNode Executes the Tool
+       ↓
+Agent Processes Tool Results
+       ↓
+Final Customer Response
+```
+
+## 9. Future Production Improvements
+
+- Integrate authenticated order-service APIs instead of fictional sample records.
+- Implement authentication, authorization, rate limiting, and input/output safeguards.
+- Add persistent checkpoint storage instead of in-memory `MemorySaver`.
+- Introduce human approval before refunds or other consequential actions.
 - Add automated tests and structured logging.
-- Use a proper document retrieval pipeline for larger policy collections.
+- Implement a document retrieval pipeline for larger policy collections.
+
+## 🎯 Project Objective
+
+The objective of this project is to understand how **Agentic AI systems** work by combining LLMs, tool calling, LangGraph workflows, REST APIs, and database operations in a practical customer-support application.
+
+---
+
+**Built with Python, LangGraph, LangChain, FastAPI, OpenAI, and SQLite.**
